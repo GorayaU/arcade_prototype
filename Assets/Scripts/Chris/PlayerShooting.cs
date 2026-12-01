@@ -14,6 +14,7 @@ public class PlayerShooting : MonoBehaviour
     // Shooting variables
     [Header("Shooting")]
     [SerializeField] GameObject bulletPrefab;
+    [SerializeField] GameObject shellPrefab;
     [SerializeField] Transform spawnLocation;
     [SerializeField] float bulletSpeed = 80.0f;
     string weaponName = "Pistol";
@@ -146,7 +147,7 @@ public class PlayerShooting : MonoBehaviour
 
                 for (int i = 0; i < 12; i++)
                 {
-                    GameObject bullet = Instantiate(bulletPrefab, spawnLocation.position, cameraTransform.rotation);
+                    GameObject bullet = Instantiate(shellPrefab, spawnLocation.position, cameraTransform.rotation);
                     bullet.GetComponent<Rigidbody>().linearVelocity = direction * bulletSpeed;
 
                     point = Random.insideUnitCircle * pelletSpread;
