@@ -16,6 +16,7 @@ public class PlayerShooting : MonoBehaviour
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] GameObject shellPrefab;
     [SerializeField] Transform spawnLocation;
+    [SerializeField] MuzzleFlash flash;
     [SerializeField] float bulletSpeed = 80.0f;
     string weaponName = "Pistol";
     [SerializeField] float fireRate = 0.35f;
@@ -163,6 +164,9 @@ public class PlayerShooting : MonoBehaviour
 
             // Plays shooting sound
             AudioSource.PlayClipAtPoint(shootSound, transform.position);
+
+            // Plays muzzle flash VFX
+            flash.Play();
 
             // Updates the player's ammo
             currentAmmo--;
