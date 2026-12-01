@@ -58,6 +58,24 @@ public class WaveManager : MonoBehaviour
     public int RemainingToSpawn => spawnQueue.Count;
     public bool IsRunning { get; private set; }
 
+    /// <summary>
+    /// Set true to make the wave loop pause after a wave is cleared instead of rolling
+    /// straight into the next one. MapRotator uses this to hold the game while it swaps
+    /// the arena. Set it back to false to continue.
+    /// </summary>
+    public bool HoldBetweenWaves { get; set; }
+
+    /// <summary>
+    /// Retunes the spawn ring at runtime. Small arenas need a tighter ring than the
+    /// defaults, or NavMeshSpawnFinder runs out of attempts and nothing spawns.
+    /// </summary>
+    public void SetSpawnDistances(float min, float max)
+    {
+        if (max < min) (min, max) = (max, min);
+        minSpawnDistance = Mathf.Max(0f, min);
+        maxSpawnDistance = Mathf.Max(minSpawnDistance + 1f, max);
+    }
+
     public event Action<int, WaveDefinition> OnWaveStarted;
     public event Action<int> OnWaveCleared;
     public event Action OnEnemyCountChanged;
@@ -129,6 +147,10 @@ public class WaveManager : MonoBehaviour
 
             OnWaveCleared?.Invoke(CurrentWaveNumber);
             HealPlayer();
+
+            // Anything that needs to interrupt between waves (a map swap, a shop screen)
+            // raises this flag during OnWaveCleared and lowers it when it is done.
+            while (HoldBetweenWaves) yield return null;
 
             if (logWaves) Debug.Log($"[WaveManager] Wave {CurrentWaveNumber} cleared");
 

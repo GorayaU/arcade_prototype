@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 231e5b56e81e1ac418088b605326a452, type: 3}
+  m_Name: MapPool
+  m_EditorClassIdentifier: Assembly-CSharp::MapPool
+  maps:
+  - prefab: {fileID: 2132675829319705319, guid: 17ef2c50d76bb56409d8dbcb648744a0, type: 3}
+    displayName: Prototype
+    weight: 1
+    overrideSpawnDistances: 1
+    minSpawnDistance: 10
+    maxSpawnDistance: 10
+  - prefab: {fileID: 6567449013328644222, guid: 63365d1f4c838324f871a925d2933312, type: 3}
+    displayName: Layout
+    weight: 1
+    overrideSpawnDistances: 1
+    minSpawnDistance: 10
+    maxSpawnDistance: 10
+  - prefab: {fileID: 8907875278044310600, guid: 6ed987c9da776634eba304c860dda309, type: 3}
+    displayName: Generator
+    weight: 1
+    overrideSpawnDistances: 1
+    minSpawnDistance: 10
+    maxSpawnDistance: 10
+  avoidImmediateRepeat: 1
